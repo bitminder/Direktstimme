@@ -1,101 +1,22 @@
 <!doctype html>
-<html lang="de">
+<html lang="de-AT">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Unabhängiges Beteiligungsexperiment für Österreich. Vergleiche Argumente und deine Einschätzung mit den Entscheidungen des Nationalrats.">
   <title>Abstimmung – Direktstimme</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="zeichen.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="themen.js"></script>
+  <script defer src="app.js"></script>
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="index.html">
-      <span class="brand-mark">D</span>
-      <span>
-        <strong>Direktstimme</strong>
-        <small>Unabhängiges Stimmungsbild Österreich</small>
-      </span>
-    </a>
-    <nav class="main-nav" aria-label="Hauptnavigation">
-      <a href="index.html#abstimmungen">Abstimmungen</a>
-      <a href="vorschlagen.html">Thema vorschlagen</a>
-      <a href="impressum.html">Hinweise</a>
-    </nav>
-  </header>
-
-  <main class="vote-layout">
-    <section class="vote-main">
-      <a class="back-link" href="index.html#abstimmungen">← Zurück zu den Abstimmungen</a>
-      <p id="topicCategory" class="eyebrow">Kategorie</p>
-      <h1 id="topicTitle">Abstimmung</h1>
-      <p id="topicSummary" class="lead"></p>
-
-      <div class="status-box">
-        <strong>Wichtiger Hinweis</strong>
-        <p>
-          Diese Abstimmung ist nicht offiziell und rechtlich nicht bindend. Sie dient nur als anonymisiertes,
-          zivilgesellschaftliches Stimmungsbild.
-        </p>
-      </div>
-
-      <section class="argument-grid" aria-label="Argumente">
-        <div class="argument pro">
-          <h2>Pro</h2>
-          <ul id="proList"></ul>
-        </div>
-        <div class="argument con">
-          <h2>Contra</h2>
-          <ul id="conList"></ul>
-        </div>
-      </section>
-
-      <section class="vote-box" aria-label="Abstimmen">
-        <h2>Deine Stimme</h2>
-        <p>Im MVP wird deine Stimme nur lokal in diesem Browser gespeichert.</p>
-        <div class="vote-buttons">
-          <button data-vote="ja">Ja</button>
-          <button data-vote="nein">Nein</button>
-          <button data-vote="enthaltung">Enthaltung</button>
-          <button data-vote="unentschlossen">Unentschlossen</button>
-        </div>
-        <p id="voteMessage" class="vote-message" role="status"></p>
-      </section>
-    </section>
-
-    <aside class="results-panel">
-      <h2>Aktuelles Ergebnis</h2>
-      <p class="muted">Demo-Daten plus deine lokale Stimme.</p>
-
-      <div class="result-row">
-        <div><span>Ja</span><strong id="jaPct">0%</strong></div>
-        <progress id="jaBar" max="100" value="0"></progress>
-      </div>
-      <div class="result-row">
-        <div><span>Nein</span><strong id="neinPct">0%</strong></div>
-        <progress id="neinBar" max="100" value="0"></progress>
-      </div>
-      <div class="result-row">
-        <div><span>Enthaltung</span><strong id="enthaltungPct">0%</strong></div>
-        <progress id="enthaltungBar" max="100" value="0"></progress>
-      </div>
-      <div class="result-row">
-        <div><span>Unentschlossen</span><strong id="unentschlossenPct">0%</strong></div>
-        <progress id="unentschlossenBar" max="100" value="0"></progress>
-      </div>
-
-      <div class="meta-box">
-        <span>Stimmen gesamt</span>
-        <strong id="totalVotes">0</strong>
-      </div>
-
-      <a class="button secondary full" href="vorschlagen.html">Eigenes Thema vorschlagen</a>
-    </aside>
+<body data-page="abstimmung">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header id="kopf"></header>
+  <main id="inhalt" tabindex="-1">
+    <noscript>Bitte aktiviere JavaScript für die lokale Demo. Du findest die offiziellen Vorlagen auch direkt beim <a href="https://www.parlament.gv.at/">Parlament</a>.</noscript>
   </main>
-
-  <footer class="site-footer">
-    <span>© 2026 Direktstimme MVP</span>
-    <a href="impressum.html">Impressum & Datenschutz</a>
-  </footer>
-
-  <script src="app.js"></script>
+  <footer id="fuss"></footer>
 </body>
 </html>

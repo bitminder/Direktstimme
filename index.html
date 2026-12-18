@@ -1,121 +1,22 @@
 <!doctype html>
-<html lang="de">
+<html lang="de-AT">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Direktstimme.at – Unabhängiges Stimmungsbild für Österreich</title>
-  <meta name="description" content="Ein nicht offizielles, unabhängiges Beteiligungsportal für politische Sachfragen in Österreich." />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Unabhängiges Beteiligungsexperiment für Österreich. Vergleiche Argumente und deine Einschätzung mit den Entscheidungen des Nationalrats.">
+  <title>Direktstimme – Politische Fragen in Österreich</title>
+  <link rel="icon" href="zeichen.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="themen.js"></script>
+  <script defer src="app.js"></script>
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Direktstimme Startseite">
-      <span class="brand-mark">D</span>
-      <span>
-        <strong>Direktstimme</strong>
-        <small>Unabhängiges Stimmungsbild Österreich</small>
-      </span>
-    </a>
-    <nav class="main-nav" aria-label="Hauptnavigation">
-      <a href="#abstimmungen">Abstimmungen</a>
-      <a href="#prinzipien">Prinzipien</a>
-      <a href="vorschlagen.html">Thema vorschlagen</a>
-      <a class="nav-cta" href="abstimmung.html?id=leerstand">Jetzt abstimmen</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow">Nicht offiziell · parteiunabhängig · transparent</p>
-        <h1>Wie denkt Österreich über konkrete politische Sachfragen?</h1>
-        <p class="lead">
-          Direktstimme ist ein zivilgesellschaftliches Experiment: Bürgerinnen und Bürger können über politische Themen abstimmen,
-          Argumente vergleichen und ein transparentes Stimmungsbild sichtbar machen.
-        </p>
-        <div class="hero-actions">
-          <a class="button primary" href="abstimmung.html?id=leerstand">Zur ersten Abstimmung</a>
-          <a class="button secondary" href="#prinzipien">So funktioniert es</a>
-        </div>
-        <p class="notice">
-          Hinweis: Direktstimme ist kein offizielles Organ der Republik Österreich. Abstimmungen sind rechtlich nicht bindend.
-        </p>
-      </div>
-      <aside class="hero-card" aria-label="Aktuelles Stimmungsbild">
-        <span class="tag">Thema der Woche</span>
-        <h2>Leerstandsabgabe für ungenutzte Wohnungen?</h2>
-        <p>Soll Österreich eine bundesweite Abgabe auf länger leerstehende Wohnungen einführen?</p>
-        <div class="mini-result" aria-hidden="true">
-          <span style="width:62%"></span>
-        </div>
-        <div class="mini-labels">
-          <span>Ja 62%</span>
-          <span>Nein 28%</span>
-          <span>Unentschlossen 10%</span>
-        </div>
-        <a href="abstimmung.html?id=leerstand">Abstimmen und Argumente lesen →</a>
-      </aside>
-    </section>
-
-    <section id="abstimmungen" class="section">
-      <div class="section-head">
-        <p class="eyebrow">MVP</p>
-        <h2>Aktuelle Abstimmungen</h2>
-        <p>Für den Start reichen wenige, sauber formulierte Sachfragen. Qualität ist wichtiger als Masse.</p>
-      </div>
-
-      <div class="cards">
-        <article class="topic-card">
-          <span class="category">Wohnen</span>
-          <h3>Soll Österreich eine bundesweite Leerstandsabgabe einführen?</h3>
-          <p>Eine mögliche Maßnahme gegen ungenutzten Wohnraum und steigende Mieten.</p>
-          <a class="card-link" href="abstimmung.html?id=leerstand">Zur Abstimmung</a>
-        </article>
-
-        <article class="topic-card">
-          <span class="category">Verkehr</span>
-          <h3>Soll der öffentliche Verkehr in Städten stärker ausgebaut werden als neue Straßen?</h3>
-          <p>Priorisierung von Investitionen in Bus, Bahn, Straßenbahn und Radinfrastruktur.</p>
-          <a class="card-link" href="abstimmung.html?id=verkehr">Zur Abstimmung</a>
-        </article>
-
-        <article class="topic-card">
-          <span class="category">Bildung</span>
-          <h3>Soll politische Bildung ab der Unterstufe verpflichtend ausgebaut werden?</h3>
-          <p>Mehr Demokratieverständnis, Medienkompetenz und Debattenkultur an Schulen.</p>
-          <a class="card-link" href="abstimmung.html?id=bildung">Zur Abstimmung</a>
-        </article>
-      </div>
-    </section>
-
-    <section id="prinzipien" class="section split">
-      <div>
-        <p class="eyebrow">Vertrauen zuerst</p>
-        <h2>Die fünf Grundprinzipien</h2>
-        <p>
-          Dieses Portal soll nicht lauter, sondern besser machen: klare Fragen, faire Argumente,
-          transparente Ergebnisse und keine Parteipropaganda.
-        </p>
-      </div>
-      <div class="principles">
-        <div><strong>1. Keine offizielle Abstimmung</strong><span>Rechtlich unverbindliches Stimmungsbild.</span></div>
-        <div><strong>2. Neutrale Sprache</strong><span>Keine suggestiven oder manipulativen Fragen.</span></div>
-        <div><strong>3. Pro & Contra</strong><span>Beide Seiten werden verständlich dargestellt.</span></div>
-        <div><strong>4. Datenschutz</strong><span>So wenig personenbezogene Daten wie möglich.</span></div>
-        <div><strong>5. Transparenz</strong><span>Änderungen, Quellen und Methodik werden offengelegt.</span></div>
-      </div>
-    </section>
-
-    <section class="section cta-box">
-      <h2>Du hast ein Thema, über das Österreich abstimmen sollte?</h2>
-      <p>Schlage eine sachliche Frage vor. Im MVP wird daraus noch keine echte Einreichung gespeichert, sondern ein vorbereiteter Entwurf erstellt.</p>
-      <a class="button primary" href="vorschlagen.html">Thema vorschlagen</a>
-    </section>
+<body data-page="index">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header id="kopf"></header>
+  <main id="inhalt" tabindex="-1">
+    <noscript>Bitte aktiviere JavaScript für die lokale Demo. Du findest die offiziellen Vorlagen auch direkt beim <a href="https://www.parlament.gv.at/">Parlament</a>.</noscript>
   </main>
-
-  <footer class="site-footer">
-    <span>© 2026 Direktstimme MVP</span>
-    <a href="impressum.html">Impressum & Datenschutz</a>
-  </footer>
+  <footer id="fuss"></footer>
 </body>
 </html>
