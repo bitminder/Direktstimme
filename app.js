@@ -36,9 +36,12 @@ const keys = Object.keys(options);
 const categories = [...new Set(THEMEN.map(t=>t.category))].sort((a,b)=>a.localeCompare(b,'de'));
 const categoryOptions = categories.map(name=>`<option>${name}</option>`).join('');
 const returnLink = `<a class="back" href="index.html#abstimmungen">${ico('back',17)} Alle Abstimmungen</a>`;
+const amtlich = 'https://www.bmi.gv.at/411/';
+const signatur = 'https://citizen.bmi.gv.at/at.gv.bmi.fnsweb-p/vbg/checked/VolksbegehrenBuerger';
+const external = (title,href,css='source')=>`<a class="${css}" href="${href}" target="_blank" rel="noopener noreferrer">${title} ${ico('external',16)}</a>`;
 const notice = `<div class="notice">${ico('info',17)}<span>Unverbindliche Demo · Keine amtliche Abstimmung. Ergebnisse sind nicht repräsentativ.</span></div>`;
 const url = t=>`abstimmung.html?id=${encodeURIComponent(t.id)}`;
-const source = ([title,path])=>`<a class="source" href="https://www.parlament.gv.at/${path}" target="_blank" rel="noopener noreferrer">${title} ${ico('external',16)}</a>`;
+const source = ([title,path])=>`<a class="source" href="${path.startsWith('https://')?path:'https://www.parlament.gv.at/'+path}" target="_blank" rel="noopener noreferrer">${title} ${ico('external',16)}</a>`;
 
 // Die Demo trennt Sitzungsdaten und synthetische Ergebnisse vom Inhalt.
 const store = {
@@ -67,6 +70,7 @@ function frame(){
   $('#kopf').innerHTML=`<div class="wrap top">${brand}
     <nav id="nav" aria-label="Hauptnavigation">
       <a href="${home}#abstimmungen">Abstimmungen</a>
+      <a href="${home}#amtlich">Amtlich beteiligen</a>
       <a href="${home}#meine-stimmen">Meine Stimmen</a>
       <a href="impressum.html">Über Direktstimme</a>
     </nav>
@@ -95,26 +99,45 @@ function frame(){
   document.addEventListener('click',e=>{if(!e.composedPath().includes($('#kopf')) && $('#nav').classList.contains('open')) menu(false);});
   $('#fuss').innerHTML=`<div class="wrap bottom">${brand}
     <nav aria-label="Fußzeile"><a href="impressum.html#methodik">Methodik</a><a href="impressum.html#transparenz">Transparenz</a><a href="impressum.html#impressum">Impressum</a><a href="impressum.html#datenschutz">Datenschutz</a></nav></div>
-    <div class="wrap footer-note">Unabhängiges Beteiligungsexperiment in Österreich · Unverbindliche Demo mit simulierten Ergebnissen</div>`;
+    <div class="wrap footer-note">Unabhängiges Beteiligungsexperiment in Österreich · Unverbindliche Demo · Amtliche Beteiligung über externe Portale</div>`;
 }
 function listing(){
   main.innerHTML=`<section class="wrap hero" aria-labelledby="headline">
     <div class="intro">
       <div class="eyebrow"><span class="flag" aria-hidden="true"></span> Unabhängig &amp; überparteilich</div>
       <h1 id="headline">Deine Stimme.<br><em>Dein Österreich.</em></h1>
-      <p>Stimme über politische Fragen ab und vergleiche deine Position mit den Entscheidungen des Nationalrats.</p>
-      <div class="actions"><a href="#abstimmungen" class="btn primary">Jetzt abstimmen ${ico('down',18)}</a><a class="text-link" href="impressum.html#ablauf">So funktioniert’s ${ico('arrow',17)}</a></div>
+      <p>Stimme unverbindlich über politische Fragen ab, vergleiche deine Position mit dem Nationalrat und entdecke offizielle Beteiligungsmöglichkeiten.</p>
+      <div class="actions"><a href="#abstimmungen" class="btn primary">Jetzt abstimmen ${ico('down',18)}</a><a class="text-link" href="#amtlich">Amtlich beteiligen ${ico('arrow',17)}</a></div>
     </div>
     <img class="parliament" src="parlament.svg" alt="" width="760" height="460">
+  </section>
+  <section class="official" id="amtlich" aria-labelledby="officialTitle">
+    <div class="wrap">
+      <div class="official-head"><div><div class="eyebrow">Österreich · Bundesebene</div><h2 id="officialTitle">Amtlich beteiligen</h2></div><span class="official-stamp">${ico('parliament',19)} Offizielle Verfahren</span></div>
+      <p class="official-intro">Hier findest du echte Beteiligungsmöglichkeiten. Unterschriften und Stellungnahmen erfolgen ausschließlich auf den amtlichen Portalen – nicht auf Direktstimme.</p>
+      <div class="official-links">
+        <a href="https://www.parlament.gv.at/beteiligen/stellung-nehmen/index.html" target="_blank" rel="noopener noreferrer"><div><h3>Stellungnahmen im Parlament</h3><p>Alle offenen Gesetzesinitiativen, Entwürfe, Petitionen und Bürgerinitiativen direkt in der aktuellen amtlichen Liste.</p></div>${ico('external',22)}</a>
+        <a href="https://www.bmi.gv.at/410/" target="_blank" rel="noopener noreferrer"><div><h3>Volksabstimmungen</h3><p>Amtliche Übersicht bundesweiter Abstimmungen. Regionale Verfahren sind hier nicht erfasst.</p></div>${ico('external',22)}</a>
+      </div>
+      <p class="small">${external('Amtliche Übersicht der Volksbefragungen','https://www.bmi.gv.at/416/start.html')}</p>
+      <div class="official-list">
+        <div class="tools"><h3>Registrierte Volksbegehren <span class="official-count">${VOLKSBEGEHREN.length}</span></h3><label class="search">${ico('search',19)}<input id="vb-search" type="search" autocomplete="off" placeholder="Volksbegehren suchen" aria-label="Volksbegehren suchen"></label></div>
+        <p class="official-note">Unterstützungserklärungen laut BMI möglich · Stand 17.12.2026. Originaltitel der Initiativen. Eine Unterstützung ist keine Ja/Nein-Abstimmung. Bitte prüfe den aktuellen Status beim BMI.</p>
+        <div class="official-actions">${external('Zum amtlichen Online-Portal',signatur,'btn outline')}${external('BMI-Liste &amp; Ablauf',amtlich,'text-link')}</div>
+        <div id="vb-count" class="muted small" role="status"></div>
+        <ul id="vb-rows" class="vb-rows"></ul>
+        <button id="vb-more" class="btn outline wide" aria-expanded="false" aria-controls="vb-rows">Alle ${VOLKSBEGEHREN.length} Volksbegehren anzeigen ${ico('down',17)}</button>
+      </div>
+    </div>
   </section>
   <section class="catalog" id="abstimmungen" aria-labelledby="listTitle">
     <div class="wrap">
       <div class="tools">
-        <h2 id="listTitle" tabindex="-1">Abstimmungen</h2>
+        <h2 id="listTitle" tabindex="-1">Gesellschaftliche Sachfragen</h2>
         <div class="filters" role="search" aria-label="Abstimmungen durchsuchen">
           <label class="search">${ico('search',19)}<input type="search" autocomplete="off" placeholder="Thema suchen" aria-label="Thema suchen"></label>
           <label class="select"><select id="category" aria-label="Kategorie"><option value="">Alle Kategorien</option>${categoryOptions}</select>${ico('chevron',16)}</label>
-          <label class="select"><select id="status" aria-label="Abstimmungsstatus"><option value="">Alle Status</option><option value="open">Noch offen</option><option value="voted">Abgestimmt</option><option value="nr">Mit Vergleich</option><option value="pending">Entwurf</option></select>${ico('chevron',16)}</label>
+          <label class="select"><select id="status" aria-label="Abstimmungsstatus"><option value="">Alle Status</option><option value="open">Noch offen</option><option value="voted">Abgestimmt</option><option value="nr">Mit Vergleich</option><option value="pending">Ohne Vergleich</option></select>${ico('chevron',16)}</label>
         </div>
       </div>
       <div class="ribbon">${notice}<span id="counter" role="status"></span></div>
@@ -122,8 +145,23 @@ function listing(){
       <div class="no-topic"><div><h3>Welches Thema fehlt dir?</h3><p>Formuliere deine eigene Abstimmungsfrage.</p></div><a class="btn outline" href="vorschlagen.html">${ico('plus',18)} Thema vorschlagen</a></div>
     </div>
   </section>`;
-  const search = $('.search input'), category = $('#category'), status = $('#status');
+  const search = $('#abstimmungen .search input'), category = $('#category'), status = $('#status');
   const clean = text=>text.toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss');
+  let vbExpanded=false;
+  const vbSearch=$('#vb-search'),vbMore=$('#vb-more');
+  function filterVolksbegehren(){
+    const terms=clean(vbSearch.value.trim()).split(/\s+/);
+    const matches=VOLKSBEGEHREN.filter(([date,title])=>terms.every(term=>clean(title+' '+date).includes(term)));
+    const shown=vbExpanded || vbSearch.value.trim()?matches:matches.slice(0,5);
+    $('#vb-count').textContent=shown.length===matches.length?`${matches.length} Volksbegehren`:`${shown.length} von ${matches.length} Volksbegehren · Neueste zuerst`;
+    $('#vb-rows').innerHTML=shown.map(([date,title,file])=>`<li><div><h4>${title}</h4><span class="muted small">Registriert seit ${date}</span></div>${external('Originaltext (PDF)',amtlich+'files/registrierte_volksbegehren/'+file,'text-link')}</li>`).join('') || '<li>Keine passenden Volksbegehren gefunden.</li>';
+    vbMore.hidden=!!vbSearch.value.trim() || matches.length<=5;
+    vbMore.setAttribute('aria-expanded',String(vbExpanded));
+    vbMore.innerHTML=vbExpanded?'Weniger anzeigen':`Alle ${VOLKSBEGEHREN.length} Volksbegehren anzeigen ${ico('down',17)}`;
+  }
+  vbSearch.oninput=filterVolksbegehren;
+  vbMore.onclick=()=>{vbExpanded=!vbExpanded;filterVolksbegehren();if(!vbExpanded) $('#vb-search').focus();};
+  filterVolksbegehren();
   function filter(){
     const terms=clean(search.value.trim()).split(/\s+/);
     const matches=THEMEN.filter(t=>{
@@ -133,7 +171,7 @@ function listing(){
         && ({'':true,open:!voted,voted,nr:!!t.nr,pending:!t.nr})[status.value];
     });
     const mine=status.value==='voted';
-    $('#listTitle').textContent=mine?'Meine Stimmen':'Abstimmungen';
+    $('#listTitle').textContent=mine?'Meine Stimmen':'Gesellschaftliche Sachfragen';
     $('#counter').textContent=matches.length===1?'1 Thema':`${matches.length} Themen`;
     $('#rows').innerHTML=matches.map(t=>{
       const voted=!!store.get(t.id);
@@ -157,7 +195,7 @@ function listing(){
       $('#abstimmungen').scrollIntoView();
     }
   }
-  $('input[type=search]').oninput=filter;
+  search.oninput=filter;
   category.onchange=filter;
   status.onchange=()=>{
     history.replaceState(null,'',status.value==='voted'?'#meine-stimmen':'#abstimmungen');
@@ -189,7 +227,7 @@ function detail(){
         <p class="lead">${t.summary}</p>
         <div class="debate">${side('Dafür','plus',t.pro)}${side('Dagegen','minus',t.con)}</div>
         <div class="references"><h3>Quellen &amp; Hintergrund</h3>
-          <p>Parlament Österreich · Stand ${version}. Externe Seiten können den Ausgang vorwegnehmen.</p>
+          <p>Amtliche Quellen · Stand ${version}. Externe Seiten können den Ausgang vorwegnehmen.</p>
           ${t.sources.map(source).join('')}
         </div>
       </article>
@@ -203,7 +241,7 @@ function detail(){
         <fieldset><legend>Wie entscheidest du?</legend>
         ${keys.map(key=>`<label class="choice"><input required type="radio" name="vote" value="${key}" ${key===previous?'checked':''}><span>${options[key]}</span></label>`).join('')}
         </fieldset>
-        <p class="fine">${ico('lock',16)}<span>Deine Auswahl bleibt in diesem Tab. Danach siehst du die simulierte Verteilung und den Stand im Nationalrat.</span></p>
+        <p class="fine">${ico('lock',16)}<span>Deine Auswahl bleibt in diesem Tab. Danach siehst du ${t.demo.some(Boolean)?'die simulierte Verteilung':'deine eigene Antwort'} und den dokumentierten Stand im Nationalrat.</span></p>
         <button class="btn primary wide" type="submit">${previous?'Änderung speichern':'Stimme abgeben'} ${ico('arrow',18)}</button>
         ${previous?'<button class="plain" id="cancel" type="button">Abbrechen</button>':''}
       </form>`;
@@ -231,17 +269,17 @@ function detail(){
       : 'Deine Antwort wird keiner Seite zugeordnet.';
     panel.innerHTML=`<div class="kicker">${ico('check',19)} Deine Stimme · ${options[answer]}</div>
       ${persisted?'':'<p class="warning" role="alert">Tabspeicher nicht verfügbar. Deine Stimme gilt nur für diese Ansicht.</p>'}
-      <h2>Demo-Ergebnis</h2>
-      <p class="muted small">${data.total-1} simulierte Stimmen und deine Auswahl. Keine echte Umfrage.</p>
-      <div class="switch" role="group" aria-label="Ergebnisanzeige">
+      <h2>${data.total>1?'Demo-Ergebnis':'Deine Auswahl'}</h2>
+      <p class="muted small">${data.total>1?`${data.total-1} simulierte Stimmen und deine Auswahl. Keine echte Umfrage.`:'Es liegen keine gemeinsamen Stimmen vor. Deine Antwort wird nicht zentral gezählt.'}</p>
+      ${data.total>1?`<div class="switch" role="group" aria-label="Ergebnisanzeige">
         <button aria-pressed="true" id="percent">Prozent</button><button aria-pressed="false" id="numbers">Anzahl</button>
       </div>
       <div id="chart" aria-live="polite"></div>
-      <div class="sum"><span>Gesamt inkl. Demo</span><strong>${data.total}</strong></div>
+      <div class="sum"><span>Gesamt inkl. Demo</span><strong>${data.total}</strong></div>`:''}
       <section class="decision"><h3>${ico('parliament',21)}Nationalrat</h3>
         ${t.nr?`<p class="ruling"><strong>${t.nr.yes?'Angenommen':'Abgelehnt'}</strong> · ${t.nr.date}</p>
         <p><strong>${t.nr.subject}</strong></p><p>${t.nr.detail}</p>
-        <div class="comparison"><p><strong>Demo</strong> · ${tally}</p><p><strong>Du</strong> · ${options[answer]}</p><p>${compare}</p></div>`:`<p><strong>Entwurf · ${version}</strong></p><p>${t.pending}</p>`}
+        <div class="comparison">${data.total>1?`<p><strong>Demo</strong> · ${tally}</p>`:''}<p><strong>Du</strong> · ${options[answer]}</p><p>${compare}</p></div>`:`<p><strong>Kein Vergleich hinterlegt · ${version}</strong></p><p>${t.pending}</p>`}
         ${source([t.nr?'Entscheidung nachlesen':'Verfahrensstand prüfen',t.sources[0][1]])}
       </section>
       <div class="edit-actions"><button class="text-link" id="edit">Stimme ändern</button><button class="text-link" id="erase">Löschen</button></div>
@@ -256,7 +294,7 @@ function detail(){
         return `<div class="chart-row${k===answer?' selected':''}"><div><span>${options[k]} ${k===answer?ico('check',14):''}</span><strong>${text}</strong></div><div class="track" aria-hidden="true"><div style="width:${share}%"></div></div></div>`;
       }).join('');
     }
-    chart(true); $('#numbers').onclick=()=>chart(false);$('#percent').onclick=()=>chart(true);
+    if(data.total>1){chart(true); $('#numbers').onclick=()=>chart(false);$('#percent').onclick=()=>chart(true);}
     $('#edit').onclick=()=>{ballot(answer);reveal();};
     $('#erase').onclick=()=>{
       $('#confirm').innerHTML='<p>Stimme aus diesem Tab löschen?</p><div class="edit-actions"><button class="text-link" id="yes">Ja, löschen</button><button class="text-link" id="no">Abbrechen</button></div>';
@@ -317,17 +355,17 @@ function about(){
     <section id="ablauf"><h2>So funktioniert’s</h2>
       <ol><li><strong>Wähle ein Thema.</strong> Lies den Vorschlag und die Argumente beider Seiten. Die Quellen führen zu den Originalunterlagen des Parlaments.</li>
       <li><strong>Stimme ab.</strong> Ja und Nein beziehen sich auf die angezeigte Frage. Wenn deine Entscheidung noch offen ist, wähle „Unentschlossen“. Mit „Enthaltung“ beziehst du bewusst keine Position.</li>
-      <li><strong>Vergleiche.</strong> Nach deiner Auswahl siehst du die simulierten Anteile sowie den dokumentierten Stand im Nationalrat. Unter „Meine Stimmen“ kannst du deine Antworten im aktuellen Tab aufrufen, ändern und löschen.</li></ol>
+      <li><strong>Vergleiche.</strong> Nach deiner Auswahl siehst du deine Antwort, gegebenenfalls simulierte Beispielanteile sowie den dokumentierten Stand im Nationalrat. Unter „Meine Stimmen“ kannst du deine Antworten im aktuellen Tab aufrufen, ändern und löschen.</li></ol>
       <a class="btn primary" href="index.html#abstimmungen">Zu den Abstimmungen ${ico('arrow',18)}</a>
     </section>
     <section id="methodik"><h2>Methodik</h2>
-      <p>Die vorgegebenen Beispielzahlen sind frei erfunden. Die Demo zählt pro Frage deine aktuelle Antwort hinzu. Beim Vergleich werden Ja und Nein gegenübergestellt, Enthaltungen und Unentschlossene bleiben separat sichtbar. Eine Änderung ersetzt deine vorige Auswahl. Es gibt keine zentrale Sammlung, keine Identitätsprüfung und keine repräsentative Stichprobe.</p>
+      <p>Die vorgegebenen Beispielzahlen bei älteren Themen sind frei erfunden. Neue Themen zeigen nur deine eigene Antwort, ohne simulierte oder gemeinsame Stimmen. Beim Vergleich werden Ja und Nein gegenübergestellt, Enthaltungen und Unentschlossene bleiben separat sichtbar. Eine Änderung ersetzt deine vorige Auswahl. Es gibt keine zentrale Sammlung, keine Identitätsprüfung und keine repräsentative Stichprobe.</p>
       <p>Der Nenner für jeden Anteil enthält alle vier Antworten. Durch Rundung kann die Summe leicht von 100 % abweichen. Rot markiert ausschließlich deine Auswahl.</p>
       <p>Der Vergleich bezieht sich auf die Richtung des jeweiligen Antrags oder Gesetzes. Eine Abstimmung über ein Gesamtpaket lässt keine sicheren Schlüsse auf einzelne Bestimmungen zu. Bei Entwürfen ohne dokumentierten Beschluss entfällt der Vergleich.</p>
     </section>
     <section id="transparenz"><h2>Transparenz</h2>
       <p>Für diese Demo wurden beispielhafte Sachfragen zu öffentlich dokumentierten Vorhaben ausgewählt und vereinfacht formuliert. Die Argumente beschreiben mögliche Folgen. Sie sind weder Zitate noch Stellungnahmen des Parlaments.</p>
-      <p>Quellenstand ${version}. Die Daten werden manuell gepflegt. Das Datum der jeweiligen Entscheidung und die Originalquellen findest du beim Thema.</p>
+      <p>Quellenstand ${version}. Die Daten werden manuell gepflegt. Amtliche Volksbegehren sind eine Momentaufnahme der BMI-Liste vom 17.12.2026. Das Parlament verlinken wir direkt, damit offene Verfahren dort aktuell abrufbar bleiben. Das Datum der jeweiligen Entscheidung und die Originalquellen findest du beim Thema.</p>
       ${source(['Offizielle Beteiligungsmöglichkeiten','beteiligen/stellung-nehmen'])}
     </section>
     <section id="impressum"><h2>Impressum</h2>
